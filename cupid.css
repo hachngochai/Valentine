@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+  font-family: Shrikhand, sans-serif;
+}
+
+body{
+  opacity: 0;
+  animation-name: loading;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+  background: #8ed8f1;
+}
+
+@font-face {
+  font-family: Shrikhand, sans-serif;
+  src: url(https://assets.codepen.io/7068349/Shrikhand-Regular.woff);
+}
+
+@keyframes loading {
+  from {opacity: 0}
+  to {opacity: 1}
+}

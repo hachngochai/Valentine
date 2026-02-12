@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="hhttps://png.pngtree.com/png-clipart/20250210/original/pngtree-cute-chibi-style-couple-celebrating-valentine-s-day-with-a-heart-png-image_20405454.png"/>
+    <title>Cupid Game</title>
+    <link rel="stylesheet" href="cupid.css">
+</head>
+<body>
+    
+    <div class="ui-container absolute left-1/2 bottom-4 flex gap-1 w-fit h-10 pointer-events-none -translate-x-1/2 md:h-16 xl:gap-5">
+        <div class="time flex justify-center items-center flex-nowrap p-2 border-4 border-[#df040c] w-full rounded-full bg-white md:p-3">
+        <span class="uppercase text-[#df040c] text-xs sm:text-xl md:text-2xl md:pr-1 whitespace-nowrap">Thời gian:</span>
+        <span class="minutes uppercase text-[#df040c] text-xs sm:text-xl md:text-2xl md:pr-1 whitespace-nowrap"></span>
+        <span class="seconds uppercase text-[#df040c] text-xs sm:text-xl md:text-2xl md:pr-1 whitespace-nowrap"></span>
+        </div>
+        <div class="score flex justify-center items-center flex-nowrap p-2 border-4 border-[#df040c] w-full rounded-full bg-white md:p-3">
+        <span class="uppercase text-[#df040c] text-xs sm:text-xl md:text-2xl md:pr-1">Điểm:</span>
+        <span class="score-count text-[#df040c] text-[0.6rem] pr-1 sm:text-sm md:text-lg">0</span>
+        </div>
+        <div class="round flex justify-center items-center flex-nowrap p-2 border-4 border-[#df040c] w-full rounded-full bg-white md:p-3">
+        <span class="uppercase text-[#df040c] text-xs sm:text-xl md:text-2xl md:pr-1">Vòng:</span>
+        <span class="round-count text-[#df040c] text-[0.6rem] pr-1 sm:text-sm md:text-lg">1</span>
+        </div>
+    </div>
+
+    <div class="ui-round absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex justify-center gap-5 p-4 text-[#df040c] text-xl bg-white border-4 border-[#df040c] rounded-full hidden w-64">
+        <span class="whitespace-nowrap">
+        Vòng:
+        <span class="round-number">1</span>
+        </span>
+        <span class="whitespace-nowrap">
+        Điểm:
+        <span class="score-number">0</span>
+        </span>
+        <figure class="next-round absolute top-16">
+        <img class="max-w-[140px]" src="https://assets.codepen.io/7068349/next-round.png" alt="next round" />
+        </figure>
+    </div>
+
+    <div class="overlay absolute top-0 left-0 z-10 w-screen h-screen backdrop-blur-md bg-black/20 hidden"></div>
+
+    <div class="reset absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-[#df040c] bg-white p-4 w-fit rounded-full text-[#df040c] hidden cursor-pointer">
+        Play Again
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+    <script src="cupid.js"></script>
+</body>
+</html>

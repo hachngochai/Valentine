@@ -1,0 +1,160 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: sans-serif;
+  background: radial-gradient(circle at center, #2a001f, #000);
+}
+
+/* Romantic glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 0, 120, 0.25), transparent 60%);
+  filter: blur(140px);
+  z-index: -1;
+}
+
+.romantic-scene {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+}
+
+.carousel {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  transform-style: preserve-3d;
+  animation: rotateCarousel 25s linear infinite;
+}
+
+.carousel-item {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(255, 0, 120, 0.4);
+}
+
+/* Tăng bán kính vòng tròn */
+.carousel-item:nth-child(1)  { transform: rotateY(0deg) translateZ(420px); }
+.carousel-item:nth-child(2)  { transform: rotateY(36deg) translateZ(420px); }
+.carousel-item:nth-child(3)  { transform: rotateY(72deg) translateZ(420px); }
+.carousel-item:nth-child(4)  { transform: rotateY(108deg) translateZ(420px); }
+.carousel-item:nth-child(5)  { transform: rotateY(144deg) translateZ(420px); }
+.carousel-item:nth-child(6)  { transform: rotateY(180deg) translateZ(420px); }
+.carousel-item:nth-child(7)  { transform: rotateY(216deg) translateZ(420px); }
+.carousel-item:nth-child(8)  { transform: rotateY(252deg) translateZ(420px); }
+.carousel-item:nth-child(9)  { transform: rotateY(288deg) translateZ(420px); }
+.carousel-item:nth-child(10) { transform: rotateY(324deg) translateZ(420px); }
+
+
+
+@keyframes rotateCarousel {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s ease;
+}
+
+.lightbox img {
+  max-width: 70%;
+  max-height: 70%;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(255, 0, 120, 0.6);
+  transform: scale(0.8);
+  transition: 0.4s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.lightbox.active img {
+  transform: scale(1);
+}
+
+#musicToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 0, 120, 0.2);
+  border: 1px solid rgba(255, 0, 120, 0.5);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 20px;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#musicToggle:hover {
+  background: rgba(255, 0, 120, 0.4);
+  transform: scale(1.1);
+}
+
+
+/* Mobile CSS */
+@media (max-width: 480px) {
+  .romantic-scene {
+    height: 100vh;
+    perspective: 1500px; /* giảm một chút để dễ nhìn trên màn hình nhỏ */
+  }
+
+  .carousel {
+    width: 180px;  /* thu nhỏ carousel */
+    height: 180px;
+    animation: rotateCarousel 25s linear infinite;
+  }
+
+  .carousel-item {
+    width: 180px;
+    height: 180px;
+    border-radius: 16px;  /* giảm radius cho mobile */
+    box-shadow: 0 12px 40px rgba(255, 0, 120, 0.3);
+  }
+
+  /* Điều chỉnh bán kính vòng tròn */
+  .carousel-item:nth-child(1)  { transform: rotateY(0deg) translateZ(300px); }
+  .carousel-item:nth-child(2)  { transform: rotateY(36deg) translateZ(300px); }
+  .carousel-item:nth-child(3)  { transform: rotateY(72deg) translateZ(300px); }
+  .carousel-item:nth-child(4)  { transform: rotateY(108deg) translateZ(300px); }
+  .carousel-item:nth-child(5)  { transform: rotateY(144deg) translateZ(300px); }
+  .carousel-item:nth-child(6)  { transform: rotateY(180deg) translateZ(300px); }
+  .carousel-item:nth-child(7)  { transform: rotateY(216deg) translateZ(300px); }
+  .carousel-item:nth-child(8)  { transform: rotateY(252deg) translateZ(300px); }
+  .carousel-item:nth-child(9)  { transform: rotateY(288deg) translateZ(300px); }
+  .carousel-item:nth-child(10) { transform: rotateY(324deg) translateZ(300px); }
+
+  .lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(255, 0, 120, 0.5);
+  }
+
+  #musicToggle {
+    font-size: 16px;
+    padding: 8px 10px;
+    top: 16px;
+    right: 16px;
+  }
+}

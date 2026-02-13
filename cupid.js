@@ -1,112 +1,119 @@
 //GAME
 const sizes = {
-width: window.innerWidth,
-height: window.innerHeight
+    width: window.innerWidth,
+    height: window.innerHeight
 };
 let currentRound = 1;
 class Heart extends Phaser.GameObjects.Sprite {
-constructor(e, t, s, i) {
-    super(e, t, s, "heart"),
-    (this.heartType = i),
-    this.setTexture("red" === i ? "redHeart" : "heart"),
-    e.physics.world.enable(this),
-    e.add.existing(this),
-    this.body.setCollideWorldBounds(!0),
-    this.body.setBounce(1, 1),
-    (this.scene = e),
-    e.physics.add.collider(this, e.player, this.handleCollision.bind(this));
-}
-handleCollision() {
-    this.scene.gameOver();
-}
-update(e, t) {
-    let s = Phaser.Math.Angle.Between(
-    this.x,
-    this.y,
-    this.scene.player.x,
-    this.scene.player.y
-    );
-    this.body.setVelocity(100 * Math.cos(s), 100 * Math.sin(s));
-}
+    constructor(e, t, s, i) {
+        super(e, t, s, "heart"),
+        (this.heartType = i),
+        this.setTexture("red" === i ? "redHeart" : "heart"),
+        e.physics.world.enable(this),
+        e.add.existing(this),
+        this.body.setCollideWorldBounds(!0),
+        this.body.setBounce(1, 1),
+        (this.scene = e),
+        e.physics.add.collider(this, e.player, this.handleCollision.bind(this));
+    }
+    handleCollision() {
+        this.scene.gameOver();
+    }
+    update(e, t) {
+        let s = Phaser.Math.Angle.Between(
+        this.x,
+        this.y,
+        this.scene.player.x,
+        this.scene.player.y
+        );
+        this.body.setVelocity(100 * Math.cos(s), 100 * Math.sin(s));
+    }
 }
 class Arrow extends Phaser.GameObjects.Image {
-constructor(e) {
-    super(e, 0, 0, "arrow"),
-    e.physics.world.enable(this),
-    e.add.existing(this),
-    this.setOrigin(0.5, 1.5),
-    this.body.setCircle(4),
-    (this.speed = Phaser.Math.GetSpeed(600, 1));
-}
-fire(e, t, s, i) {
-    this.setActive(!0),
-    this.setVisible(!0),
-    this.setAlpha(0),
-    this.setPosition(s, i),
-    this.setScale(1);
-    let a = Phaser.Math.Angle.Between(e, t, s, i) - 0.4;
-    this.setRotation(a),
-    (this.incX = Math.cos(a)),
-    (this.incY = Math.sin(a)),
-    (this.lifespan = 1e3),
-    this.scene.tweens.add({
-        targets: this,
-        alpha: 1,
-        duration: 100,
-        ease: "Linear"
-    });
-}
-update(e, t) {
-    this.body.setCircle(4, this.width / 2 - 4, this.height / 2 - 4),
-    this.body.setCircle().rotation > 60 &&
-        (this.body.setCircle().offset.x += 10),
-    this.body.setCircle().rotation > 100 &&
-        (this.body.setCircle().offset.x += 15),
-    this.body.setCircle().rotation > 130 &&
-        ((this.body.setCircle().offset.x += 25),
-        (this.body.setCircle().offset.y -= 10)),
-    this.body.setCircle().rotation > 150 &&
-        ((this.body.setCircle().offset.x += 25),
-        (this.body.setCircle().offset.y -= 0)),
-    this.body.setCircle().rotation > 160 &&
-        ((this.body.setCircle().offset.x += 25),
-        (this.body.setCircle().offset.y += 15)),
-    this.body.setCircle().rotation > 170 &&
-        ((this.body.setCircle().offset.x += 25),
-        (this.body.setCircle().offset.y += 5)),
-    this.body.setCircle().rotation < -140 &&
-        this.body.setCircle().rotation > -180 &&
-        ((this.body.setCircle().offset.x += 25),
-        (this.body.setCircle().offset.y += 25)),
-    this.body.setCircle().rotation < -100 &&
-        this.body.setCircle().rotation > -140 &&
-        ((this.body.setCircle().offset.x -= 5),
-        (this.body.setCircle().offset.y += 35)),
-    (this.lifespan -= t),
-    (this.x -= this.incX * (this.speed * t)),
-    (this.y -= this.incY * (this.speed * t)),
-    this.lifespan <= 0 && (this.setActive(!1), this.setVisible(!1));
-}
+    constructor(e) {
+        super(e, 0, 0, "arrow"),
+        e.physics.world.enable(this),
+        e.add.existing(this),
+        this.setOrigin(0.5, 1.5),
+        this.body.setCircle(4),
+        (this.speed = Phaser.Math.GetSpeed(600, 1));
+    }
+    fire(e, t, s, i) {
+        this.setActive(!0),
+        this.setVisible(!0),
+        this.setAlpha(0),
+        this.setPosition(s, i),
+        this.setScale(1);
+        let a = Phaser.Math.Angle.Between(e, t, s, i) - 0.4;
+        this.setRotation(a),
+        (this.incX = Math.cos(a)),
+        (this.incY = Math.sin(a)),
+        (this.lifespan = 1e3),
+        this.scene.tweens.add({
+            targets: this,
+            alpha: 1,
+            duration: 100,
+            ease: "Linear"
+        });
+    }
+    update(e, t) {
+        this.body.setCircle(4, this.width / 2 - 4, this.height / 2 - 4),
+        this.body.setCircle().rotation > 60 &&
+            (this.body.setCircle().offset.x += 10),
+        this.body.setCircle().rotation > 100 &&
+            (this.body.setCircle().offset.x += 15),
+        this.body.setCircle().rotation > 130 &&
+            ((this.body.setCircle().offset.x += 25),
+            (this.body.setCircle().offset.y -= 10)),
+        this.body.setCircle().rotation > 150 &&
+            ((this.body.setCircle().offset.x += 25),
+            (this.body.setCircle().offset.y -= 0)),
+        this.body.setCircle().rotation > 160 &&
+            ((this.body.setCircle().offset.x += 25),
+            (this.body.setCircle().offset.y += 15)),
+        this.body.setCircle().rotation > 170 &&
+            ((this.body.setCircle().offset.x += 25),
+            (this.body.setCircle().offset.y += 5)),
+        this.body.setCircle().rotation < -140 &&
+            this.body.setCircle().rotation > -180 &&
+            ((this.body.setCircle().offset.x += 25),
+            (this.body.setCircle().offset.y += 25)),
+        this.body.setCircle().rotation < -100 &&
+            this.body.setCircle().rotation > -140 &&
+            ((this.body.setCircle().offset.x -= 5),
+            (this.body.setCircle().offset.y += 35)),
+        (this.lifespan -= t),
+        (this.x -= this.incX * (this.speed * t)),
+        (this.y -= this.incY * (this.speed * t)),
+        this.lifespan <= 0 && (this.setActive(!1), this.setVisible(!1));
+    }
 }
 class GameCupid extends Phaser.Scene {
-mouseY = 0;
-mouseX = 0;
-isDown = !1;
-lastFired = 0;
-stats;
-speed;
-player;
-arrows;
-bg;
-bScore = 0;
-bTime = 60;
+  constructor() {
+    super("GameCupid");
+
+    this.mouseY = 0;
+    this.mouseX = 0;
+    this.isDown = false;
+    this.lastFired = 0;
+
+    this.stats = null;
+    this.speed = null;
+    this.player = null;
+    this.arrows = null;
+    this.bg = null;
+
+    this.bScore = 0;
+    this.bTime = 60;
+  }
+
 preload() {
-    this.load.image("bg", "https://assets.codepen.io/7068349/cloud.png"),
-    this.load.image("player", "https://assets.codepen.io/7068349/cupid.png"),
-    this.load.image("arrow", "https://assets.codepen.io/7068349/arrow.png"),
+    this.load.image("bg", "media/cloud.png"),
+    this.load.image("player", "media/cupid.png"),
+    this.load.image("arrow", "media/arrow.png"),
     this.load.spritesheet(
         "heart",
-        "https://assets.codepen.io/7068349/pink_heart.png",
+        "media/pink_heart.png",
         {
         frameWidth: 66,
         frameHeight: 54
@@ -114,7 +121,7 @@ preload() {
     ),
     this.load.spritesheet(
         "redHeart",
-        "https://assets.codepen.io/7068349/red_heart.png",
+        "media/red_heart.png",
         {
         frameWidth: 66,
         frameHeight: 54
@@ -122,9 +129,9 @@ preload() {
     ),
     this.load.audio(
         "hitSound",
-        "https://assets.codepen.io/7068349/pop-heart.mp3"
+        "media/pop-heart.mp3"
     );
-    this.load.audio("ambient", "https://assets.codepen.io/7068349/ambient.mp3");
+    this.load.audio("ambient", "media/ambient.mp3");
 }
 
 create() {

@@ -147,7 +147,7 @@ class World {
         uSize: { value: 0.2 },
         uTex: {
           value: new THREE.TextureLoader().load(
-            "https://assets.codepen.io/74321/heart.png"
+            "media/heart.png"
           )
         }
       },
@@ -222,12 +222,12 @@ class World {
   }
   async addModel() {
     this.model = await this.loadObj(
-      "https://assets.codepen.io/74321/heart.glb"
+      "media/heart.glb"
     );
     this.model.scale.set(0.01, 0.01, 0.01);
     this.model.material = new THREE.MeshMatcapMaterial({
       matcap: this.textureLoader.load(
-        "https://assets.codepen.io/74321/3.png",
+        "media/3.png",
         () => {
           gsap.to(this.model.scale, {
             x: 0.35,
@@ -286,7 +286,7 @@ class World {
       this.sound = new THREE.Audio(listener);
       const audioLoader = new THREE.AudioLoader();
       audioLoader.load(
-        "https://assets.codepen.io/74321/ukulele.mp3",
+        "media/ukulele.mp3",
         (buffer) => {
           this.sound.setBuffer(buffer);
           this.sound.setLoop(false);
@@ -322,7 +322,7 @@ class World {
         uSize: { value: 0.3 },
         uTex: {
           value: new THREE.TextureLoader().load(
-            "https://assets.codepen.io/74321/heart.png"
+            "media/heart.png"
           )
         }
       },

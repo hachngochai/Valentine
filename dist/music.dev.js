@@ -196,7 +196,7 @@ function () {
             value: 0.2
           },
           uTex: {
-            value: new THREE.TextureLoader().load("https://assets.codepen.io/74321/heart.png")
+            value: new THREE.TextureLoader().load("media/heart.png")
           }
         },
         depthWrite: false,
@@ -259,13 +259,13 @@ function () {
           switch (_context.prev = _context.next) {
             case 0:
               _context.next = 2;
-              return regeneratorRuntime.awrap(this.loadObj("https://assets.codepen.io/74321/heart.glb"));
+              return regeneratorRuntime.awrap(this.loadObj("media/heart.glb"));
 
             case 2:
               this.model = _context.sent;
               this.model.scale.set(0.01, 0.01, 0.01);
               this.model.material = new THREE.MeshMatcapMaterial({
-                matcap: this.textureLoader.load("https://assets.codepen.io/74321/3.png", function () {
+                matcap: this.textureLoader.load("media/3.png", function () {
                   _gsap.gsap.to(_this4.model.scale, {
                     x: 0.35,
                     y: 0.35,
@@ -338,7 +338,7 @@ function () {
 
         _this6.sound = new THREE.Audio(listener);
         var audioLoader = new THREE.AudioLoader();
-        audioLoader.load("https://assets.codepen.io/74321/ukulele.mp3", function (buffer) {
+        audioLoader.load("media/ukulele.mp3", function (buffer) {
           _this6.sound.setBuffer(buffer);
 
           _this6.sound.setLoop(false);
@@ -383,7 +383,7 @@ function () {
             value: 0.3
           },
           uTex: {
-            value: new THREE.TextureLoader().load("https://assets.codepen.io/74321/heart.png")
+            value: new THREE.TextureLoader().load("media/heart.png")
           }
         },
         depthWrite: false,
